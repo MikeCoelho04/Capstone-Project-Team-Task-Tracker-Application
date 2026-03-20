@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+* {
+  background-color: #F2F0E9;
+  font-family: 'Archivo', 'JetBrains Mono', 'Manrope';
+}
+
+body {
+  padding: 32px;
+  margin: 0;
+}

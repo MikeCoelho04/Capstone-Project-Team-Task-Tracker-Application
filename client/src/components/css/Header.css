@@ -1,0 +1,706 @@
+* {
+  box-sizing: border-box;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+}
+
+header > :first-child > :first-child {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.red-square {
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgb(10, 10, 10);
+  background-color: rgb(255, 51, 0);
+}
+
+header > :first-child > :first-child > span {
+  font-family: 'JetBrains Mono' !important;
+  font-size: 10px;
+  color: rgb(102, 102, 96);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 15px;
+}
+
+.page-name {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: -2.4px;
+  line-height: 48px;
+  color: rgb(10, 10, 10);
+}
+
+header > :nth-child(2) {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+header > :nth-child(2) > button {
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  word-spacing: 0;
+  border: 2px solid rgb(10, 10, 10);
+  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+  cursor: pointer;
+}
+
+.team-button {
+  padding: 10px 16px;
+  background-color: rgb(255, 255, 255);
+  color: rgb(10, 10, 10);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+}
+
+.team-button > svg {
+  background-color: rgb(255, 255, 255);
+  width: 16px;
+  height: 16px;
+}
+
+.new-task-button {
+  padding: 10px 20px;
+  background-color: rgb(255, 51, 0);
+  color: rgb(255, 255, 255);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 24px;
+}
+
+.new-task-button > svg {
+  background-color: rgb(255, 51, 0);
+  width: 16px;
+  height: 16px;
+}
+
+.team-button:hover, .new-task-button:hover {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+.team-button:active, .new-task-button:active {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+/* NEW TASK POP-UP */
+
+.new-task-popup {
+  position: fixed;  
+  width: 600px;
+  top: calc((100vh - 656px) / 2);
+  right: calc((100vw - 600px) / 2);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 2px solid rgb(10, 10, 10);
+  z-index: 9999;
+  box-shadow: 0 0 0 100vmax rgba(20, 20, 20, 0.5);
+}
+
+.new-task-popup > .header {
+  padding: 24px;
+  border-bottom: 2px solid rgb(10, 10, 10);
+  width: 100%;
+}
+
+.new-task-popup > .header > h2 {
+  font-size: 20px;
+  letter-spacing: -1px;
+  line-height: 28px;
+  font-weight: 900;
+  color: rgb(10, 10, 10);
+  font-family: 'Archivo';
+  margin: 0;
+}
+
+.new-task-popup > .header > p {
+  font-family: 'JetBrains Mono';
+  color: rgb(102, 102, 96);
+  font-size: 10px;
+  line-height: 15px;
+  letter-spacing: 1px; 
+  margin: 0;
+  margin-top: 6px;
+}
+
+.new-task-popup > form {
+  padding: 24px;
+  width: 100%;
+}
+
+.input-error {
+  max-width: 307px;
+  width: 307px !important;
+  background-color: rgba(255, 51, 0, 0.1);
+  color: rgb(255, 51, 0);
+  border: 2px solid rgb(255, 51, 0);
+  padding: 12px;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  line-height: 16px;
+  font-family: 'JetBrains Mono';
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+form > .form-field:not(:first-child) {
+  margin-top: 16px;
+}
+
+.form-field > label {
+  margin-bottom: 6px;
+  font-size: 10px;
+  line-height: 15px;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono';
+  color: rgb(102, 102, 96);
+  text-transform: uppercase;
+}
+
+.form-field > input, textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid rgb(10, 10, 10);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: normal;
+  word-spacing: 0;
+  color: rgb(10, 10, 10);
+  font-family: 'Manrope';
+  background-color: white;
+  font-weight: 400;
+  outline: none;
+  transition: box-shadow 0.15s ease-out, border-color 0.15s ease;
+}
+
+.category-input, .tags-input {
+  font-family: 'JetBrains Mono' !important;
+  font-size: 12px !important;
+}
+
+.form-field > input::placeholder, textarea::placeholder {
+  opacity: 0.6;
+}
+
+.form-field > input:focus, textarea:focus {
+  border-color: rgb(255 51 0);
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+textarea {
+  height: 80px;
+}
+
+.form-section {
+  display: grid;
+  grid-template-columns: repeat(2, 268px);
+  height: 57px;
+  gap: 12px;
+  margin-top: 16px;
+  align-items: stretch;
+}
+
+.form-section > * {
+  max-height: 36px;
+  height: 36px;
+}
+
+.form-field > button {
+  padding: 8px 12px;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: normal;
+  word-spacing: 0;
+  color: rgb(10, 10, 10);
+  background-color: white;
+  font-family: 'JetBrains Mono';
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s ease-out;
+}
+
+.form-field > button:focus {
+  border-color: rgb(255 51 0);
+}
+
+.form-field > button > svg {
+  font-size: 12px;
+  line-height: 16px;
+  width: 16px;
+  height: 16px;
+  letter-spacing: normal;
+  word-spacing: 0;
+  font-family: 'JetBrains Mono';
+  background-color: white;
+  color: rgb(10, 10, 10);
+  opacity: 0.5;
+}
+
+.status-select-overlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+#status-select {
+  position: absolute;
+  width: 268px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(255, 255, 255);
+  border: 2px solid rgb(10, 10, 10);
+  z-index: 999;
+  margin-top: 61px;
+}
+
+#assigned-select {
+  position: absolute;
+  width: 268px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(255, 255, 255);
+  border: 2px solid rgb(10, 10, 10);
+  margin-top: 61px;
+  z-index: 999;
+}
+
+#status-select > div, #assigned-select > div {
+  display: flex;
+  justify-content: space-between;
+  background-color: inherit;
+  align-items: center;
+  padding: 6px 8px;
+  color: rgb(10, 10, 10);
+  background-color: white;
+}
+
+#status-select > div > *, #assigned-select > div > * {
+  background-color: inherit;
+  font-size: 12px;
+  letter-spacing: normal;
+  line-height: 16px;
+  word-spacing: 0;
+  font-family: 'JetBrains Mono';
+  color: inherit;
+  display: flex;
+  justify-content: space-between;
+}
+
+#status-select > div > svg, #assigned-select > div > svg {
+  display: none;
+  width: 16px;
+  height: 16px;
+  color: inherit;
+}
+
+.checked {
+  background-color: rgb(0, 69, 173) !important;
+  color: white !important;
+}
+
+#status-select > div:hover, #assigned-select > div:hover {
+  background-color: rgb(0, 69, 173);
+  color: white;
+}
+
+#status-select .checked > svg, #assigned-select .checked > svg {
+  display: flex !important;
+}
+
+#status-select:has(.status-first-choice:hover:not(.checked)) .checked, #status-select:has(.status-second-choice:hover:not(.checked)) .checked, #status-select:has(.status-third-choice:hover:not(.checked)) .checked {
+  background-color: white !important;
+  color: rgb(10, 10, 10) !important;
+} 
+
+#assigned-select:has(.status-first-choice:hover:not(.checked)) .checked, #assigned-select:has(.status-second-choice:hover:not(.checked)) .checked, #assigned-select:has(.status-third-choice:hover:not(.checked)) .checked {
+  background-color: white !important;
+  color: rgb(10, 10, 10) !important;
+} 
+
+.pick-a-date-button {
+  display: flex;
+  justify-content: flex-start !important;
+  align-items: center;
+  gap: 8px;
+}
+
+.pick-a-date-button > svg {
+  width: 12px;
+  height: 12px;
+}
+
+footer {
+  margin-top: 16px;
+  padding-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.cancel-task {
+  border: 2px solid rgb(10, 10, 10);
+  padding: 10px 20px;
+  font-family: 'JetBrains Mono';
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  line-height: 16px;
+  word-spacing: 0px;
+  background-color: white;
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+  cursor: pointer;
+}
+
+.create-task {
+  border: 2px solid rgb(10, 10, 10);
+  padding: 10px 20px;
+  font-family: 'Archivo';
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.4px;
+  line-height: 24px;
+  word-spacing: 0px;
+  background-color: rgb(255, 51, 0);
+  color: white;
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+  cursor: pointer;
+}
+
+.cancel-task:hover, .create-task:hover {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.cancel-task:active, .create-task:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.close-create-task-popup {
+  border: none;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  opacity: 0.7;
+}
+
+.close-create-task-popup:hover {
+  opacity: 1;
+  cursor: pointer;
+}
+
+.close-create-task-popup > svg {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: normal;
+  word-spacing: 0;
+  color: rgb(10, 10, 10);
+  font-family: 'Manrope';
+}
+
+/* Date picker styles */
+
+ .datepicker-container {
+   position: absolute;
+   margin-top: -285px;
+ }
+
+ .datepicker {
+  border: 2px solid rgb(10, 10, 10);
+  position: absolute;
+  top: 100%;
+  z-index: 100;
+  margin-top: 2px;
+  background-color: white;
+  padding: 12px;
+  font-family: 'Manrope';
+ }
+
+ .datepicker * {
+  background-color: inherit;
+ }
+
+ .prev > svg, .next > svg {
+  color: rgb(10, 10, 10);
+  opacity: 0.5;
+  width: 16px;
+  height: 16px;
+  line-height: 20px;
+  font-size: 14px;
+  letter-spacing: normal;
+}
+
+.datepicker button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.days, .dates {
+display: grid;
+grid-template-columns: repeat(7, 32px);
+margin-block: 10px;
+font-family: 'Manrope';
+}
+
+.days span {
+background-color: inherit;
+text-align: center;
+color: rgb(104, 103, 100);
+font-size: 12.8px;
+line-height: 19.2px;
+}
+
+.dates button {
+  color: rgb(10, 10, 10);
+  aspect-ratio: 1;
+  letter-spacing: normal;
+  line-height: 20px;
+  word-spacing: 0px;
+  width: 32px;
+  height: 32px;
+  transition: 0.15s;
+  padding: 0;
+  font-family: 'Manrope';
+}
+
+.dates button:disabled {
+  pointer-events: none;
+  user-select: none;
+  color: rgb(104, 103, 100);
+}
+
+.dates button:hover {
+  background-color: rgb(0, 69, 173);
+  color: white;
+}
+
+.dates button.today {
+  background-color: rgb(0, 69, 173) !important;
+  color: white;
+}
+
+.dates button.selected {
+  background-color: rgb(255, 55, 0);
+  color: white;
+}
+
+.datepicker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+}
+
+.datepicker-header select, .datepicker-header input {
+  font-size: 14px;
+  border: 1px solid #eee;
+}
+
+.datepicker-header input {
+  max-width: 64px;
+}
+
+.datepicker-header button {
+  color: slategray;
+}
+
+.datepicker-header button:hover {
+  color: mediumpurple;
+}
+
+.datepicker-header > span {
+  color: rgb(10, 10, 10);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  font-family: 'Manrope';
+}
+
+.user-settings {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background-color: white;
+  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+  cursor: pointer;
+}
+
+.user-settings:hover {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.user-settings:active {
+  transform: translate(6px, 6px);
+}
+
+.user-settings * {
+  background-color: inherit;
+}
+
+.user-settings > img {
+  border: 2px solid rgb(10, 10, 10);
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+}
+
+.user-settings > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.user-settings > div > :first-child {
+  color: rgb(10, 10, 10);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 15px;
+  word-spacing: 0px;
+  font-family: 'Manrope';
+}
+
+.user-settings > div > :last-child {
+  text-transform: uppercase;
+  font-size: 9px;
+  letter-spacing: 0.45px;
+  line-height: 13.5px;
+  word-spacing: 0px;
+  color: rgb(102, 102, 96);
+}
+
+.user-settings > svg {
+  width: 12px;
+  height: 12px;
+}
+
+.user-settings-container {
+  position: relative;
+}
+
+.user-settings-pop-up {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background-color: white;
+  padding: 4px;
+  border: 2px solid rgb(10, 10, 10);
+  z-index: 1000;
+}
+
+.user-settings-pop-up * {
+  background-color: inherit;
+}
+
+.user-settings-pop-up > :first-child {
+  padding: 8px 12px;
+  font-family: 'JetBrains Mono';
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  line-height: 15px;
+  color: rgb(102, 102, 96);
+}
+
+.user-settings-pop-up > hr {
+  height: 1px;
+  background-color: rgb(10, 10, 10);
+}
+
+.user-settings-pop-up > :last-child {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: rgb(255, 51, 0);
+  font-size: 12px;
+  line-height: 16px;
+  font-family: 'JetBrains Mono';
+  cursor: pointer;
+  transition: .15s ease-out;
+}
+
+.user-settings-pop-up > :last-child:hover {
+  color: white;
+  background-color: rgb(0, 69, 173);
+}
+
+.user-settings-pop-up > :last-child > svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media screen and (max-width: 1024px) {
+
+  .team-button {
+    display: none !important;
+  }
+
+}
+
+@media screen and (max-width: 700px) {
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
+
+
+@media screen and (max-width: 630px) {
+
+  .new-task-popup {
+    width: 400px;
+    right: calc((100vw - 400px) / 2);
+  }
+
+  .form-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}

@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+}
+
+#task-filter {
+  margin-top: 24px;
+  border: 2px solid rgb(10, 10, 10);
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: rgb(255, 255, 255);
+}
+
+.filter {
+  border: 2px solid rgb(10, 10, 10);
+  background-color: rgb(255, 255, 255);
+  font-family: 'JetBrains Mono';
+}
+
+.search-bar {
+  flex-basis: 0%;
+  flex-grow: 1;
+  flex-shrink: 1;
+  display: flex;
+  align-items: center;
+  transition: box-shadow 0.2s ease-out;
+}
+
+.search-bar > svg {
+  width: 16px;
+  height: 16px;
+  color: rgb(102, 102, 96);
+  line-height: 24px;
+  background-color: rgb(255, 255, 255);
+  margin-left: 12px;
+}
+
+.search-bar > input {
+  border: none;
+  padding: 8px 16px 8px 18px;
+  background-color: rgb(255, 255, 255);
+  color: rgb(10, 10, 10);
+  line-height: 20px;
+  letter-spacing: normal;
+  font-family: 'JetBrains Mono';
+  opacity: 0.8;
+  width: 100%;
+}
+
+.search-bar > input:focus {
+  outline: none;
+}
+
+.search-bar:focus-within {
+  border-color: rgb(255, 51, 0);
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+}
+
+.filter-container > button {
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 160px;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  line-height: 16px;
+  word-spacing: 0;
+  transition: .15s ease-out;
+}
+
+.filter-container {
+  position: relative;
+}
+
+.filter-container > button:focus {
+  border-color: rgb(255, 51, 0);
+}
+
+.filter > svg {
+  background-color: rgb(255, 255, 255);
+  width: 16px;
+  height: 16px;
+  color: rgb(10, 10, 10);
+  line-height: 16px;
+  letter-spacing: 0.6px;
+  word-spacing: 0;
+}
+
+.clear-filter-button {
+  gap: 4px;
+  transition: 0.3s ease;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  line-height: 16px;
+  word-spacing: 0;
+}
+
+.clear-filter-button > svg {
+  width: 12px;
+  height: 12px;
+  background-color: inherit;
+  color: inherit;
+}
+
+.clear-filter-button:hover {
+  background-color: rgb(10, 10, 10);
+  color: white;
+}
+
+#task-filter > .filter-container > #status-select {
+  margin-top: 3px;
+  max-width: 160px;
+}
+
+@media screen and (max-width: 1024px) {
+
+  #task-filter {
+    flex-direction: column;
+  }
+
+  #task-filter > * {
+    width: 100%;
+  }
+
+  .filter {
+    width: 100% !important;
+  }
+
+  #task-filter > .filter-container > #status-select {
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+}

@@ -1,0 +1,230 @@
+.global-container {
+  background-color: rgb(242, 240, 233);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 64px);
+}
+
+.global-container > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.top-part {
+  margin-bottom: 40px;
+}
+
+.logo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.logo > div {
+  width: 36px;
+  height: 36px;
+  border: 2px solid rgb(10, 10, 10);
+  background-color: rgb(255, 51, 0);
+}
+
+.logo > span {
+  font-family: 'JetBrains Mono';
+  color: rgb(102, 102, 96);
+  letter-spacing: 1px;
+  line-height: 15px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.top-part > h1 {
+  margin: 0;
+  font-family: 'Archivo';
+  font-size: 60px;
+  font-weight: 900;
+  letter-spacing: -3px;
+  line-height: 60px;
+  color: rgb(10, 10, 10);
+}
+
+.top-part > span {
+  margin-top: 8px;
+  color: rgb(102, 102, 96);
+  font-size: 14px;
+  line-height: 20px;
+  font-family: 'Manrope';
+}
+
+.bottom-part, .bottom-part * {
+  background-color: white;
+}
+
+.type-of-login > button {
+  width: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 0;
+  color: rgb(10, 10, 10);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  line-height: 16px;
+  word-spacing: 0;
+  text-transform: uppercase;
+  font-family: 'JetBrains Mono';
+  cursor: pointer !important;
+  transition: 0.15s ease;
+  background-color: white;
+}
+
+.type-of-login > button:hover:not(.selected-method) {
+  background-color: rgb(230 228 220);
+}
+
+.type-of-login > button > svg {
+  width: 14px;
+  height: 14px;
+  background-color: inherit;
+}
+
+.selected-method {
+  color: white !important;
+  background-color: rgb(10, 10, 10) !important;
+}
+
+.login-register-form {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-left: 2px solid rgb(10, 10, 10);
+  border-right: 2px solid rgb(10, 10, 10);
+}
+
+.login-register-form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-register-form > div > label {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgb(102, 102, 96);
+  line-height: 15px;
+  letter-spacing: 0.5px;
+  font-family: 'JetBrains Mono';
+  text-transform: uppercase;
+}
+
+.login-register-form > div > input {
+  padding: 10px 12px;
+  border: 2px solid rgb(10, 10, 10);
+  color: rgb(10, 10, 10);
+  font-size: 14px;
+  letter-spacing: normal;
+  line-height: 20px;
+  word-spacing: 0px;
+  font-family: 'Manrope';
+  outline: none;
+  transition: 0.15s ease;
+}
+
+.login-register-form > div > input::placeholder {
+  opacity: 0.6;
+}
+
+.login-register-form > div > input:focus {
+  border-color: rgb(255, 51, 0);
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+}
+
+.input-error {
+  max-width: 307px;
+  width: 307px !important;
+  background-color: rgba(255, 51, 0, 0.1);
+  color: rgb(255, 51, 0);
+  border: 2px solid rgb(255, 51, 0);
+  padding: 12px;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  line-height: 16px;
+  font-family: 'JetBrains Mono';
+}
+
+.login-register-form > div > span {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgb(255, 51, 0);
+  line-height: 15px;
+  letter-spacing: 0.5px;
+  font-family: 'Archivo';
+  text-transform: uppercase;
+}
+
+.login-register-form > button {
+  background-color: rgb(255, 51, 0) !important;
+  color: rgb(255, 255, 255);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: 24px;
+  word-spacing: 0;
+  font-family: 'Archivo';
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 2px solid rgb(10, 10, 10);
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+  cursor: pointer;
+}
+
+.login-register-form > button > svg {
+  background-color: inherit !important;
+  width: 16px;
+  height: 16px;
+}
+
+.login-register-form > button:hover {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+.login-register-form > button:active {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+.footer {
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid rgb(10, 10, 10);
+  padding: 16px;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(102, 102, 96);
+  font-family: 'Manrope';
+}
+
+.footer > span {
+  background-color: inherit;
+  font-family: 'JetBrains Mono';
+  text-transform: uppercase;
+  color: rgb(255, 51, 0);
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.footer > span:hover {
+  text-decoration: underline;
+}

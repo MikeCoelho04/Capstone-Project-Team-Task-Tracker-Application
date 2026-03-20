@@ -1,0 +1,792 @@
+* {
+  box-sizing: border-box;
+}
+
+main {
+  display: flex;
+  gap: 24px;
+  margin-top: 24px;
+  align-items: flex-start;
+}
+
+.dashboard {
+  flex-grow: 1;
+}
+
+.dashboard-header {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  background-color: rgb(10, 10, 10);
+  border: 2px solid rgb(10, 10, 10);
+  padding: 12px 16px;
+}
+
+.dashboard-header > * {
+  background-color: inherit;  
+  color: rgb(255, 255, 255);
+  font-size: 10px;
+  line-height: 15px;
+  letter-spacing: 0.5px;
+  font-family: 'JetBrains Mono';
+}
+
+.dashboard-header > :first-child {
+  grid-column-start: span 4;
+  grid-column-end: span 4;
+}
+
+.dashboard-header > :nth-child(2), .dashboard-header > :nth-child(4), .dashboard-header > :nth-child(5) {
+  grid-column-start: span 2;
+  grid-column-end: span 2;
+}
+
+.dashboard-header > :last-child {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dashboard-body * {
+  background-color: white;
+}
+
+.item {
+  background-color: white;
+  border-width: 0 2px 2px 2px;
+  border-color: rgb(10, 10, 10);
+  border-style: solid; 
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  padding: 12px 16px;
+  align-items: center;
+  transition: box-shadow 0.15s ease-out;
+}
+
+.item:hover {
+  cursor: pointer;
+  box-shadow: 8px 8px 0px 0px rgba(0,0,0,0.08);
+}
+
+.item > :first-child {
+  grid-column-start: span 4;
+  grid-column-end: span 4;
+}
+
+.item > :first-child > p {
+  margin: 0;
+  color: rgb(10, 10, 10);
+  font-size: 14px;
+  line-height: 17.5px;
+  font-weight: 600;
+  font-family: 'Manrope';
+}
+
+.item > :first-child > div {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.task-categorie {
+  font-family: 'JetBrains Mono';
+  padding: 2px 6px;
+  background-color: rgb(230, 228, 220);
+  color: rgb(10, 10, 10);
+  border: 1px solid rgb(10, 10, 10);
+  font-size: 9px;
+  line-height: 13.5px;
+  letter-spacing: 0.45px;
+}
+
+.task-tag {
+  padding: 2px 6px;
+  border: 1px solid rgba(10, 10, 10, 0.2);
+  color: rgb(102, 102, 96);
+  letter-spacing: 0.45px;
+  line-height: 13.5px;
+  font-size: 9px;
+  font-family: 'JetBrains Mono';
+}
+
+.task-status {
+  grid-column-start: span 2;
+  grid-column-end: span 2;
+}
+
+.task-status > button, .task-priority > button {
+  padding: 2px 8px;
+  border: 2px solid rgb(10, 10, 10);
+  font-size: 10px;
+  letter-spacing: 0.25px;
+  line-height: 15px;
+  word-spacing: 0px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono';
+}
+
+.task-status-done > button {
+  background-color: rgb(0, 204, 102) !important;
+  color: rgb(10, 10, 10);
+}
+
+.task-status-to-do > button {
+  background-color: white !important;
+  color: rgb(10, 10, 10);
+}
+
+.task-status-in-progress > button {
+  background-color: rgb(255, 215, 0) !important;
+  color: rgb(10, 10, 10);
+}
+
+.task-priority-low > button {
+  color: rgb(102, 102, 96);
+  background-color: rgb(230, 228, 220) !important;
+}
+
+.task-priority-medium > button {
+  color: white;
+  background-color: rgb(0, 71, 171) !important;
+}
+
+.task-priority-high > button {
+  background-color: rgb(255, 128, 0) !important;
+  color: white;
+}
+
+.task-priority-urgent > button {
+  background-color: rgb(255, 0, 0) !important;
+  color: white;
+}
+
+.task-assignee {
+  grid-column-start: span 2;
+  grid-column-end: span 2;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.task-assignee > :first-child {
+  border: 2px solid rgb(10, 10, 10);
+  border-radius: 9999px;
+  width: 24px;
+  height: 24px;
+}
+
+.task-assignee img {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+}
+
+.task-assignee > :last-child {
+  font-size: 12px;
+  line-height: 16px;
+  font-family: 'JetBrains Mono';
+}
+
+.task-due-date {
+  grid-column-start: span 2;
+  grid-column-end: span 2;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.task-due-date > svg {
+  width: 12px;
+  height: 12px;
+  line-height: 24px;
+}
+
+.task-due-date > span {
+  font-size: 12px;
+  line-height: 16px;
+  font-family: 'JetBrains Mono';
+}
+
+.date-limit {
+  font-weight: 700 !important;
+  color: rgb(255, 51, 0) !important;
+}
+
+.task-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.task-actions > button {
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  transition: .15s ease;
+  display: flex;
+  align-items: center;
+}
+
+.task-actions > button:hover {
+  background-color: rgb(230, 228, 220);
+}
+
+.task-actions svg {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  word-spacing: normal;
+  transition: .15s ease;
+}
+
+.task-actions > button:hover svg {
+  background-color: rgb(230, 228, 220);
+}
+
+.team {
+  flex-shrink: 0;
+  width: 288px;
+  border: 2px solid rgb(10, 10, 10);
+  box-shadow: 8px 8px 0px 0px rgba(0,0,0,0.08);
+  transition: box-shadow 0.2s ease-out;
+}
+
+.team:hover {
+  box-shadow: 12px 12px 0px 0px rgba(0,0,0,0.12);
+}
+
+.team-header {
+  background-color: rgba(230, 228, 220, 0.3);
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid rgb(10, 10, 10);
+  align-items: center;
+}
+
+.team-header > div {
+  display: flex;
+  gap: 8px;
+  background-color: inherit;
+  align-items: center;
+}
+
+.team-header > div > svg {
+  width: 16px;
+  height: 16px;
+  background-color: rgba(230, 228, 220, 0.3);
+}
+
+.team-header > div > span {
+  font-size: 14px;
+  letter-spacing: -0.7px;
+  line-height: 20px;
+  font-weight: 900;
+  font-family: 'Archivo';
+  background-color: rgba(230, 228, 220, 0.3);
+  color: rgb(10, 10, 10);
+}
+
+.team-header > span {
+  background-color: inherit;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  line-height: 15px;
+  font-family: 'JetBrains Mono';
+  color: rgb(102, 102, 96);
+}
+
+.team-body {
+  padding: 12px;
+  background-color: white;
+}
+
+.team-member {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  background-color: inherit;
+}
+
+.team-member * {
+  background-color: inherit;
+}
+
+.team-member:hover, .team-member:hover * {
+  background-color: rgb(242, 240, 233);
+}
+
+.team-member:not(:last-child) {
+  border-bottom: 1px solid rgb(230, 228, 220);
+}
+
+.team-member .profile-pic {
+  display: flex;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgb(10, 10, 10);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.team-member .profile-pic > img {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+}
+
+.member-description {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: center;
+}
+
+.member-description > :first-child {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  font-family: 'Manrope';
+  color: rgb(10, 10, 10);
+}
+
+.member-description > :last-child {
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  line-height: 15px;
+  font-family: 'JetBrains Mono';
+  color: rgb(102, 102, 96);
+}
+
+.member-tasks {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.member-tasks > :first-child {
+  color: rgb(10, 10, 10);
+  font-size: 18px;
+  line-height: 18px;
+  font-weight: 900;
+  font-family: 'Archivo';
+  text-align: right;
+}
+
+.member-tasks > :last-child {
+  font-size: 9px;
+  color: rgb(102, 102, 96);
+  letter-spacing: 0.45px;
+  line-height: 13.5px;
+  font-family: 'JetBrains Mono';
+}
+
+.team-footer {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, 122px);
+  gap: 8px;
+  background-color: rgb(10, 10, 10);
+}
+
+.team-footer * {
+  background-color: rgb(10, 10, 10);
+}
+
+.total-tasks, .active-tasks {
+  display: flex;
+  flex-direction: column;
+}
+
+.total-tasks > :first-child, .active-tasks > :first-child {
+  font-size: 9px;
+  letter-spacing: 0.45px;
+  line-height: 13.5px;
+  font-family: 'JetBrains Mono';
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.total-tasks > :last-child, .active-tasks > :last-child {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 900;
+  font-family: 'Archivo';
+}
+
+.total-tasks > :last-child {
+  color: rgb(255, 255, 255);
+}
+
+.active-tasks > :last-child {
+  color: rgb(255, 215, 0);
+}
+
+.no-tasks-found-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+}
+
+.no-tasks-found-container > h1 {
+  margin: 0;
+  color: rgb(10, 10, 10);
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 32px;
+  letter-spacing: -1.2px;
+  font-family: 'Archivo';
+  margin-bottom: 8px;
+}
+
+.no-tasks-found-container > p {
+  margin: 0;
+  font-family: 'JetBrains Mono';
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1.2px;
+  color: rgb(102, 102, 96);
+}
+
+.task-settings {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border: 2px solid rgb(10, 10, 10);
+  margin-top: 100px;
+  z-index: 999;
+}
+
+.task-settings > span > svg {
+  color: inherit;
+  background-color: inherit;
+}
+
+.task-settings > span {
+  padding: 6px 8px;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgb(10, 10, 10);
+  font-family: 'JetBrains Mono';
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: 0.15s ease;
+}
+
+.task-settings > hr {
+  background-color: rgb(231, 229, 223);
+  width: 100%;
+  height: 1px;
+  border: none;
+  margin: 4px 0;
+}
+
+.delete-task {
+  color: rgb(255, 51, 0) !important;
+}
+
+.task-settings > span:hover {
+  background-color: rgb(0, 71, 171);
+  color: white !important;
+}
+
+#new-task-popup {
+  background-color: rgb(242, 240, 233);
+}
+
+#new-task-popup * {
+  background-color: inherit;
+}
+
+#new-task-popup input, #new-task-popup textarea {
+  background-color: white;
+}
+
+.form-field > button {
+  background-color: white !important;
+}
+
+#assigned-select {
+  background-color: white;
+}
+
+/* Date picker styles */
+
+ .datepicker-container {
+   position: absolute;
+   margin-top: -285px;
+ }
+
+ .datepicker {
+  background-color: white !important;
+  border: 2px solid rgb(10, 10, 10);
+  position: absolute;
+  top: 100%;
+  z-index: 100;
+  margin-top: 2px;
+  background-color: white;
+  padding: 12px;
+  font-family: 'Manrope';
+ }
+
+ .datepicker * {
+  background-color: inherit;
+ }
+
+ .prev > svg, .next > svg {
+  color: rgb(10, 10, 10);
+  opacity: 0.5;
+  width: 16px;
+  height: 16px;
+  line-height: 20px;
+  font-size: 14px;
+  letter-spacing: normal;
+}
+
+.datepicker button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.days, .dates {
+display: grid;
+grid-template-columns: repeat(7, 32px);
+margin-block: 10px;
+font-family: 'Manrope';
+}
+
+.days span {
+background-color: inherit;
+text-align: center;
+color: rgb(104, 103, 100);
+font-size: 12.8px;
+line-height: 19.2px;
+}
+
+.dates button {
+  color: rgb(10, 10, 10);
+  aspect-ratio: 1;
+  letter-spacing: normal;
+  line-height: 20px;
+  word-spacing: 0px;
+  width: 32px;
+  height: 32px;
+  transition: 0.15s;
+  padding: 0;
+  font-family: 'Manrope';
+}
+
+.dates button:disabled {
+  pointer-events: none;
+  user-select: none;
+  color: rgb(104, 103, 100);
+}
+
+.dates button:hover {
+  background-color: rgb(0, 69, 173) !important;
+  color: white;
+}
+
+.dates button.today {
+  background-color: rgb(0, 69, 173) !important;
+  color: white;
+}
+
+.dates button.selected {
+  background-color: rgb(255, 55, 0) !important;
+  color: white;
+}
+
+.datepicker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+}
+
+.datepicker-header select, .datepicker-header input {
+  font-size: 14px;
+  border: 1px solid #eee;
+}
+
+.datepicker-header input {
+  max-width: 64px;
+}
+
+.datepicker-header button {
+  color: slategray;
+}
+
+.datepicker-header button:hover {
+  color: mediumpurple;
+}
+
+.datepicker-header > span {
+  color: rgb(10, 10, 10);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  font-family: 'Manrope';
+}
+
+.cancel-task {
+  background-color: white !important;
+}
+
+.create-task {
+  background-color: rgb(255, 51, 0) !important;
+}
+
+.task-description-header > div {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.task-description-header > h2 {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 28px;
+  color: rgb(10, 10, 10);
+}
+
+.task-description-field > span, .task-description-box > span {
+  color: rgb(102, 102, 96);
+  font-family: 'JetBrains Mono';
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  line-height: 15px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.task-description-field > div {
+  margin-top: 8px;
+  background-color: white !important;
+  border: 2px solid rgb(10, 10, 10);
+  color: rgb(10, 10, 10);
+  padding: 16px;
+  font-size: 14px;
+  line-height: 22.75px;
+  font-family: 'Manrope';
+}
+
+.task-description-section {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.task-description-box {
+  padding: 12px;
+  border: 2px solid rgb(10, 10, 10);
+  background-color: white !important;
+}
+
+.task-description-box > span > svg, .task-description-field > span > svg {
+  width: 12px;
+  height: 12px;
+}
+
+.task-description-box > div {
+  display: flex;
+  align-items: center;
+  font-family: 'Manrope';
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  gap: 8px
+}
+
+.task-description-box > div > img {
+  display: flex;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgb(10, 10, 10);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+#task-description-tag-container {
+  display: flex;
+  border: none !important;
+  gap: 8px;
+  background-color: rgb(242, 240, 233) !important;
+  padding: 0;
+}
+
+.task-description-tag {
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 15px;
+  border: 2px solid rgb(10, 10, 10);
+  background-color: white !important;
+  color: rgb(10, 10, 10) !important;
+}
+
+@media screen and (max-width: 1024px) {
+
+  main > :last-child {
+    display: none;
+  }
+
+}
+
+@media screen and (max-width: 820px) {
+
+
+
+  .dashboard-header > :nth-child(4), .dashboard-header > :nth-child(5), .task-assignee, .task-due-date {
+    display: none;
+  }
+
+  .item, .dashboard-header {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+}
+
+@media screen and (max-width: 680px) {
+
+  .item > :first-child > div {
+    display: none;
+  }
+
+  .item > :first-child, .dashboard-header > :first-child {
+    grid-column-start: span 2 !important;
+    grid-column-end: span 2 !important;
+  }
+
+  .item > :first-child > p {
+    overflow: hidden;
+    max-width: 90px;
+  }
+
+
+  .item, .dashboard-header {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+
+}
